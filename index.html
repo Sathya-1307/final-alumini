@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEC Alumni Association</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e5ba8;
+            --primary-dark: #154080;
+            --secondary: #2980b9;
+            --accent: #27ae60;
+            --accent-alt: #e67e22;
+            --light: #f5f7fa;
+            --dark: #333;
+            --gray: #666;
+            --white: #fff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 70px;
+            position: relative;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            left: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: absolute;
+            right: 20px;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 91, 168, 0.62), rgba(41, 128, 185, 0.62)), 
+                        url('https://nec.edu.in/wp-content/uploads/2025/02/NEC-Front-Mobile-Slider-scaled.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary-hero {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary-hero:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary-hero {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary-hero:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--white);
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: -30px auto 0 auto;
+            position: relative;
+            z-index: 10;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px 0 20px;
+        }
+
+        /* Section Title */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Program Cards */
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .program-card-header {
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .program-card-icon {
+            font-size: 3.5rem;
+        }
+
+        .program-card-info h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .program-card-info p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .program-card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .program-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .program-stat {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .program-stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .program-stat-label {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .program-card-action {
+            margin-top: auto;
+        }
+
+        .program-card-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .program-card-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        /* Program Details */
+        .program-details {
+            display: none;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-top: 5px solid var(--primary);
+        }
+
+        .program-details.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-header {
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .details-header-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .details-header h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .details-header p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .close-details {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+        }
+
+        .close-details:hover {
+            color: var(--dark);
+        }
+
+        .details-content {
+            padding: 30px;
+        }
+
+        .details-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .count-badge {
+            display: inline-block;
+            background: #e8f4f8;
+            color: var(--primary);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* Enhanced Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-card-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .item {
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item:hover {
+            background: #f0f0f0;
+            padding-left: 16px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .item-registrations {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-hold {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-progress {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-offered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-postponed {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--dark);
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 80px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://nec.edu.in/wp-content/uploads/2025/02/NEC-Front-Mobile-Slider-scaled.webp');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .cta-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 40px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 20px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .program-cards, .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px 20px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 70px;
+            }
+
+            .nav-logo {
+                position: static;
+            }
+
+            .nav-cta {
+                position: static;
+                margin-left: auto;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stats-strip {
+                grid-template-columns: 1fr;
+                margin: -20px 20px 0 20px;
+                padding: 20px;
+            }
+
+            .program-cards, .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-hero {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .item-registrations {
+                align-self: flex-end;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 60px 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 60px 15px 0 15px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .program-card-header, .details-header {
+                padding: 20px 15px;
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .program-card-content, .details-content {
+                padding: 20px 15px;
+            }
+
+            .program-stats, .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .features-section, .testimonials-section {
+                padding: 60px 0;
+            }
+
+            .cta-section {
+                padding: 60px 15px;
+                margin: 60px 0;
+            }
+
+            .cta-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">🎓 NEC Alumni</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#" class="nav-cta">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to NEC Alumni Association</h1>
+            <p>Connecting Talent. Building Futures. Creating Impact.</p>
+            <div class="hero-buttons">
+                <button class="btn-hero btn-primary-hero">Join Our Community</button>
+                <button class="btn-hero btn-secondary-hero" id="exploreProgramsBtn">Explore Programs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+        <div class="stat-item">
+            <div class="stat-number" id="membersCount">0</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="placementsCount">0</div>
+            <div class="stat-label">Successful Placements</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="mentorsCount">0</div>
+            <div class="stat-label">Expert Mentors</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="successRateCount">0%</div>
+            <div class="stat-label">Success Rate</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header" id="programs">
+            <h2 class="section-title">Our Programs</h2>
+            <p class="section-subtitle">Click on any program to see detailed information</p>
+        </div>
+
+        <!-- Program Cards -->
+        <div class="program-cards">
+            <!-- Webinars Card -->
+            <div class="program-card" onclick="showDetails('webinars')">
+                <div class="program-card-header">
+                    <div class="program-card-icon"></div>
+                    <div class="program-card-info">
+                        <h3>Webinars</h3>
+                        <p>Professional Development</p>
+                    </div>
+                </div>
+                <div class="program-card-content">
+                    <p class="program-card-description">Engage in alumni-led sessions on technology, innovation, and career insights from industry leaders.</p>
+                    
+                    <div class="program-stats">
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="webinarTotalCount">0</div>
+                            <div class="program-stat-label">Total Webinars</div>
+                        </div>
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="webinarAttendeesCount">0</div>
+                            <div class="program-stat-label">Attendees</div>
+                        </div>
+                    </div>
+
+                    <div class="program-card-action">
+                        <button class="program-card-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentorship Card -->
+            <div class="program-card" onclick="showDetails('mentorship')">
+                <div class="program-card-header">
+                    <div class="program-card-icon"></div>
+                    <div class="program-card-info">
+                        <h3>Mentorship</h3>
+                        <p>Guidance & Growth</p>
+                    </div>
+                </div>
+                <div class="program-card-content">
+                    <p class="program-card-description">Connect with experienced alumni mentors for personalized career guidance and skill-building opportunities.</p>
+                    
+                    <div class="program-stats">
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="mentorsActiveCount">0</div>
+                            <div class="program-stat-label">Active Mentors</div>
+                        </div>
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="menteesCount">0</div>
+                            <div class="program-stat-label">Mentees</div>
+                        </div>
+                    </div>
+
+                    <div class="program-card-action">
+                        <button class="program-card-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placement Card -->
+            <div class="program-card" onclick="showDetails('placement')">
+                <div class="program-card-header">
+                    <div class="program-card-icon"></div>
+                    <div class="program-card-info">
+                        <h3>Placement</h3>
+                        <p>Career Opportunities</p>
+                    </div>
+                </div>
+                <div class="program-card-content">
+                    <p class="program-card-description">Explore placement drives, training sessions, and alumni support for job readiness and career advancement.</p>
+                    
+                    <div class="program-stats">
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="candidatesCount">0</div>
+                            <div class="program-stat-label">Active Candidates</div>
+                        </div>
+                        <div class="program-stat">
+                            <div class="program-stat-number" id="placementSuccessCount">0%</div>
+                            <div class="program-stat-label">Success Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="program-card-action">
+                        <button class="program-card-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Program Details -->
+        <!-- Webinars Details -->
+        <div class="program-details" id="webinars-details">
+            <div class="details-header">
+                <div class="details-header-info">
+                    <div class="program-card-icon"></div>
+                    <div>
+                        <h3>Webinars</h3>
+                        <p>Professional Development</p>
+                    </div>
+                </div>
+                <button class="close-details" onclick="hideDetails('webinars')">✕</button>
+            </div>
+            <div class="details-content">
+                <p class="details-description">Engage in alumni-led sessions on technology, innovation, and career insights from industry leaders.</p>
+                
+                <div class="count-badge">📌 12 Total Webinars</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-number">6</div>
+                        <div class="stat-card-label">Approved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">3</div>
+                        <div class="stat-card-label">In Planning Phase</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">2</div>
+                        <div class="stat-card-label">Postponed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">1</div>
+                        <div class="stat-card-label">Completed</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">AI in Healthcare</div>
+                            <div class="item-meta">Next: Dec 15 | Duration: 2 hrs</div>
+                            <div class="status-badge status-approved">Approved</div>
+                        </div>
+                        <div class="item-registrations">👥 42 registered</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Data Science Career Roadmap</div>
+                            <div class="item-meta">Next: Dec 22 | Duration: 1.5 hrs</div>
+                            <div class="status-badge status-approved">Approved</div>
+                        </div>
+                        <div class="item-registrations">👥 38 registered</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Cybersecurity Trends 2025</div>
+                            <div class="item-meta">Planning Phase | Duration: 2 hrs</div>
+                            <div class="status-badge status-progress">In Planning</div>
+                        </div>
+                        <div class="item-registrations">👥 25 registered</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Cloud Migration Strategies</div>
+                            <div class="item-meta">Postponed | New date: TBD</div>
+                            <div class="status-badge status-postponed">Postponed</div>
+                        </div>
+                        <div class="item-registrations">👥 18 registered</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View All Webinars</button>
+                    <button class="btn btn-secondary">Register for Webinar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mentorship Details -->
+        <div class="program-details" id="mentorship-details">
+            <div class="details-header">
+                <div class="details-header-info">
+                    <div class="program-card-icon"></div>
+                    <div>
+                        <h3>Mentorship</h3>
+                        <p>Guidance & Growth</p>
+                    </div>
+                </div>
+                <button class="close-details" onclick="hideDetails('mentorship')">✕</button>
+            </div>
+            <div class="details-content">
+                <p class="details-description">Connect with experienced alumni mentors for personalized career guidance and skill-building opportunities.</p>
+                
+                <div class="count-badge">👥 18 Active Mentors</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-number">18</div>
+                        <div class="stat-card-label">Active Mentors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">42</div>
+                        <div class="stat-card-label">Active Mentees</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">35</div>
+                        <div class="stat-card-label">Successful Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">3</div>
+                        <div class="stat-card-label">Postponed</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Career Transition Guidance</div>
+                            <div class="item-meta">Mentor: Priya S. | 5 mentees</div>
+                            <div class="status-badge status-active">Active</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Leadership Development</div>
+                            <div class="item-meta">Mentor: Deepak M. | 3 mentees</div>
+                            <div class="status-badge status-active">Active</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Technical Skill Enhancement</div>
+                            <div class="item-meta">Mentor: Harini V. | 7 mentees</div>
+                            <div class="status-badge status-active">Active</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Entrepreneurship Guidance</div>
+                            <div class="item-meta">Mentor: Arun K. | Postponed</div>
+                            <div class="status-badge status-postponed">Postponed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary">Explore Mentors</button>
+                    <button class="btn btn-secondary" onclick="redirectToForm()">Find Mentor</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Placement Details -->
+        <div class="program-details" id="placement-details">
+            <div class="details-header">
+                <div class="details-header-info">
+                    <div class="program-card-icon"></div>
+                    <div>
+                        <h3>Placement</h3>
+                        <p>Career Opportunities</p>
+                    </div>
+                </div>
+                <button class="close-details" onclick="hideDetails('placement')">✕</button>
+            </div>
+            <div class="details-content">
+                <p class="details-description">Explore placement drives, training sessions, and alumni support for job readiness and career advancement.</p>
+                
+                <div class="count-badge">✅ 24 Active Candidates</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-number">156</div>
+                        <div class="stat-card-label">Applications Received</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">24</div>
+                        <div class="stat-card-label">On Hold</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">18</div>
+                        <div class="stat-card-label">Offered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">12</div>
+                        <div class="stat-card-label">Rejected</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Rahul Sharma</div>
+                            <div class="item-meta">Company: Infosys | Role: Senior Developer</div>
+                            <div class="status-badge status-offered">Offered</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Ananya Rao</div>
+                            <div class="item-meta">Company: TCS | Role: Project Manager</div>
+                            <div class="status-badge status-hold">On Hold</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Vigneesh Kumar</div>
+                            <div class="item-meta">Company: Amazon | Role: Data Scientist</div>
+                            <div class="status-badge status-rejected">Rejected</div>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <div class="item-name">Preeti R.</div>
+                            <div class="item-meta">Company: Zoho | Role: UX Designer</div>
+                            <div class="status-badge status-offered">Offered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Status</button>
+                    <button class="btn btn-secondary">Apply Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section-header">
+            <h2 class="section-title">Why Join Our Community</h2>
+            <p class="section-subtitle">Discover the benefits of being part of the NEC Alumni Network</p>
+        </div>
+
+        <div class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3 class="feature-title">Global Network</h3>
+                    <p class="feature-description">Connect with alumni across the globe and expand your professional network.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3 class="feature-title">Career Growth</h3>
+                    <p class="feature-description">Access exclusive job opportunities and career development resources.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3 class="feature-title">Skill Development</h3>
+                    <p class="feature-description">Participate in workshops and training sessions to enhance your skills.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="testimonials-section">
+            <div class="section-header">
+                <h2 class="section-title">What Our Alumni Say</h2>
+                <p class="section-subtitle">Hear from alumni who have benefited from our programs</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"The mentorship program helped me transition from a technical role to a leadership position. My mentor provided invaluable guidance throughout the process."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Senior Manager, Tech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-content">"Through the alumni network, I connected with industry leaders and landed my dream job at a Fortune 500 company. The placement support was exceptional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Data Scientist, Global Analytics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 class="cta-title">Ready to Elevate Your Career?</h2>
+            <p class="cta-description">Join thousands of NEC alumni who are making an impact in their careers. Get connected today.</p>
+            <button class="cta-button">Get Started Now</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About NEC</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Leadership</a></li>
+                    <li><a href="#">History</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">News & Updates</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Phone: +91-xxx-xxx-xxxx</a></li>
+                    <li><a href="#">Email: alumni@nec.edu</a></li>
+                    <li><a href="#">Address: NEC Campus</a></li>
+                    <li><a href="#">Support: support@nec.edu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEC Alumni Association. All Rights Reserved. | Privacy Policy | Terms & Conditions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Explore Programs Button
+        document.getElementById('exploreProgramsBtn').addEventListener('click', () => {
+            document.getElementById('programs').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Redirect to form.html
+        function redirectToForm() {
+            window.location.href = 'form.html';
+        }
+
+        // Program details functionality
+        function showDetails(program) {
+            // Hide all program details
+            document.querySelectorAll('.program-details').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Hide all program cards
+            document.querySelectorAll('.program-card').forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            // Show the selected program details
+            document.getElementById(`${program}-details`).classList.add('active');
+            
+            // Scroll to the details section
+            document.getElementById(`${program}-details`).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        function hideDetails(program) {
+            // Show all program cards
+            document.querySelectorAll('.program-card').forEach(card => {
+                card.style.display = 'flex';
+            });
+            
+            // Hide the program details
+            document.getElementById(`${program}-details`).classList.remove('active');
+            
+            // Scroll back to the program cards section
+            document.querySelector('.program-cards').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.classList.remove('active');
+                
+                // Handle navigation to sections
+                const targetId = link.getAttribute('href').substring(1);
+                if (targetId === 'programs') {
+                    // Show program cards and hide any open details
+                    document.querySelectorAll('.program-details').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    document.querySelectorAll('.program-card').forEach(card => {
+                        card.style.display = 'flex';
+                    });
+                    document.getElementById('programs').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animated counting function
+        function animateCount(element, finalValue, suffix = '') {
+            let currentValue = 0;
+            const increment = finalValue / 50;
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= finalValue) {
+                    currentValue = finalValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue) + suffix;
+            }, 30);
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate main stats
+            animateCount(document.getElementById('membersCount'), 2450, '+');
+            animateCount(document.getElementById('placementsCount'), 350, '+');
+            animateCount(document.getElementById('mentorsCount'), 125, '+');
+            animateCount(document.getElementById('successRateCount'), 92, '%');
+
+            // Animate program stats
+            animateCount(document.getElementById('webinarTotalCount'), 12);
+            animateCount(document.getElementById('webinarAttendeesCount'), 156);
+            animateCount(document.getElementById('mentorsActiveCount'), 18);
+            animateCount(document.getElementById('menteesCount'), 42);
+            animateCount(document.getElementById('candidatesCount'), 24);
+            animateCount(document.getElementById('placementSuccessCount'), 92, '%');
+        });
+    </script>
+</body>
+</html>
